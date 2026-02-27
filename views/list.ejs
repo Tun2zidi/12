@@ -1,0 +1,33 @@
+<%- include("partials/header") -%>
+
+<div class="box" id="heading">
+  <h1><%= listTitle %></h1>
+  <% if (user) { %>
+    <p>Hello, <%= user.username %>! <a href="/logout" style="color: white;">Logout</a></p>
+  <% } %>
+</div>
+
+<div class="box">
+  <form action="/delete" method="post"> 
+    <% newListItems.forEach(function(item) { %>
+      <div class="item">
+        <input 
+          type="checkbox" 
+          name="checkbox" 
+          value="<%= item.id %>" 
+          onChange="this.form.submit()"
+        >
+        <p><%= item.name %></p>
+      </div>
+    <% }) %>
+  </form>
+
+
+
+  <form class="item" action="/add" method="post">
+    <input type="text" name="newItem" placeholder="New item" autocomplete="off">
+    <button type="submit" name="list" value="<%= listTitle %>">+</button>
+  </form>
+</div>
+
+<%- include("partials/footer") -%>

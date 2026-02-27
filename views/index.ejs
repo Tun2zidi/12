@@ -1,0 +1,39 @@
+<%- include("partials/header") -%>
+
+<div class="box" id="heading">
+  <h1>Login / Sign Up</h1>
+</div>
+
+<% if (typeof error !== 'undefined') { %>
+  <div class="box error-box">
+    <p class="error"><%= error %></p>
+  </div>
+<% } %>
+
+<div class="box">
+  <form action="/login" method="post">
+    <div class="item">
+      <input 
+        type="text" 
+        name="username" 
+        placeholder="Username" 
+        required
+        autocomplete="off"
+      >
+    </div>
+    <div class="item">
+      <input 
+        type="password" 
+        name="password" 
+        placeholder="Password" 
+        required
+        autocomplete="off"
+      >
+    </div>
+    <div class="item">
+      <button type="submit">Login / Sign Up</button>
+    </div>
+  </form>
+</div>
+
+<%- include("partials/footer") -%>
